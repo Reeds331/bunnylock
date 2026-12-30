@@ -164,7 +164,7 @@ class AndroidCells(
             Rat.NR,
             nrarfcn.toLong(),
             identity.pci,
-            Cells.lteBand(if (android.os.Build.VERSION.SDK_INT >= 30) identity.bands else intArrayOf(), earfcn),
+            Cells.nrBand(if (android.os.Build.VERSION.SDK_INT >= 30) identity.bands else intArrayOf(), nrarfcn),
             registered = info.isRegistered,
             rsrp = signal.ssRsrp.availableOrNull(),
             source = "android",
