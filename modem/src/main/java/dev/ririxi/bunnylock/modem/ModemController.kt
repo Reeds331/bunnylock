@@ -170,7 +170,7 @@ class ModemController(
                 }.getOrElse { "failed with $it" }
             }
         val telephony = context.getSystemService(TelephonyManager::class.java)
-        val modems = telephony.activeModemCount
+        val modems = telephony.phoneCount
         // Looking up a slot needs no permission, so it also finds a SIM that the subscription list leaves out.
         val foundBySlot =
             (0 until modems)
