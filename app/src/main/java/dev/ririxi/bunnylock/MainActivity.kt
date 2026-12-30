@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
     // Android re-applies the first style on some configuration changes, so it has to read the saved choice itself.
     private val barStyle =
         SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { resources ->
-            vm.state.value.themeMode.isDark(resources.configuration.isNightModeActive)
+            vm.state.value.themeMode.isDark((resources.configuration.uiMode and 0x30) == 0x20)
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
