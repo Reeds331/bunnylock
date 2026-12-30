@@ -116,9 +116,16 @@ class AndroidCells(
         mnc: String?,
     ) = if (mcc.isNullOrEmpty() || mnc.isNullOrEmpty()) null else mcc + mnc
 
-    private fun toCell(info: CellInfo): Cell? {
+        private fun toCell(info: CellInfo): Cell? {
         val cell = baseCell(info) ?: return null
-        val identity = info.cellIdentity
+        val identity: android.telephony.CellIdentity? =
+            when (info) {
+                is CellInfoLte -> info.cellIdentity
+                is CellInfoNr -> info.cellIdentity
+                is CellInfoWcdma -> info.cellIdentity
+                is CellInfoGsm -> info.cellIdentity
+                else -> null
+            }
         val plmn =
             when (identity) {
                 is CellIdentityLte -> plmnOf(identity.mccString, identity.mncString)
@@ -127,7 +134,8 @@ class AndroidCells(
                 is CellIdentityGsm -> plmnOf(identity.mccString, identity.mncString)
                 else -> null
             }
-        return cell.copy(plmn = plmn, operator = identity.operatorAlphaLong?.toString()?.takeIf { it.isNotBlank() })
+        val name = identity?.operatorAlphaLong?.toString()?.takeIf { it.isNotBlank() }
+        return cell.copy(plmn = plmn, operator = name)
     }
 
     private fun baseCell(info: CellInfo): Cell? =
