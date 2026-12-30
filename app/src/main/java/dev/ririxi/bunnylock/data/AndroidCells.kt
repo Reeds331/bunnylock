@@ -107,7 +107,7 @@ class AndroidCells(
     /** Android's cached list mixes the cells of every SIM, so it's only used when one modem is active. */
     @SuppressLint("MissingPermission")
     private fun cachedCellInfo(telephony: TelephonyManager): List<CellInfo> {
-        if (telephony.activeModemCount > 1) return emptyList()
+        if (telephony.phoneCount > 1) return emptyList()
         return runCatching { telephony.allCellInfo }.getOrNull() ?: emptyList()
     }
 
